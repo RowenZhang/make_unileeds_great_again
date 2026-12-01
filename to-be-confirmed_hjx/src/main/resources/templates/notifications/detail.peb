@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ notice.title }} | UniLeeds</title>
+    <link rel="stylesheet" href="/notifications/assets/feed.css">
+</head>
+<body>
+<main>
+    <nav class="page-links" aria-label="Notification pages">
+        <a href="/notifications">Notifications</a>
+        <a href="/notifications/history">Notification history</a>
+    </nav>
+    <h1>{{ notice.title }}</h1>
+    <p>{{ notice.categoryLabel }}{% if not notice.sourceUrl %} · Example notice{% endif %}{% if dismissed %} · In history{% endif %}</p>
+    <article class="notice-detail">
+        <p><strong>{{ notice.message }}</strong></p>
+        <p>{{ notice.detail }}</p>
+        {% include "notifications/event-links.peb" %}
+    </article>
+    {% if dismissed %}
+    <form class="filters" method="post" action="/notifications/notices/{{ notice.id }}/restore">
+        <button type="submit">Restore to notifications</button>
+    </form>
+    {% else %}
+    <form class="filters" method="post" action="/notifications/notices/{{ notice.id }}/dismiss">
+        <button type="submit">Move to history</button>
+    </form>
+    {% endif %}
+</main>
+</body>
+</html>

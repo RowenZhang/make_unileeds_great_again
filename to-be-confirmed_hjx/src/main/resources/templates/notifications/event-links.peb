@@ -1,0 +1,16 @@
+{% if item.notice.sourceUrl %}
+<p class="booking"><a href="{{ item.notice.sourceUrl }}">Official event details<span class="sr-only"> for {{ item.notice.title }}</span></a></p>
+{% endif %}
+{% if item.hasBooking %}
+<div class="booking">
+    {% if item.bookingOpen %}
+    <strong class="booking-open">Open for booking</strong>
+    {% else %}
+    <strong class="booking-closed">Booking closed</strong>
+    {% endif %}
+    <p>Deadline: <time datetime="{{ item.notice.booking.deadline }}">{{ item.notice.booking.deadlineLabel }}</time></p>
+    {% if item.bookingOpen %}
+    <a href="{{ item.notice.booking.link }}">View demo booking<span class="sr-only"> for {{ item.notice.title }}</span></a>
+    {% endif %}
+</div>
+{% endif %}
