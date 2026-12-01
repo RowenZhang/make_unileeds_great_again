@@ -22,5 +22,7 @@ All features will be integrated into a single web application later.
 
 | exam-time-and-location\_cg | Guo Chen | Exam Time \& Location |
 
-| to-be-confirmed\_hjx | Jiaxi Huang | To Be Confirmed |
+| to-be-confirmed\_hjx | Jiaxi Huang | Categorised Notification Feed |
+
+The notification feed will bring class changes, campus events, and university announcements into one page. Students will be able to filter by category and see registration deadlines and booking links for events.
 
