@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Time &amp; Location | UniLeeds Mini Project</title>
+  <link rel="stylesheet" href="/exam/static/exam.css">
+</head>
+<body>
+<a class="skip-link" href="#exams">Skip to exams</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span> UniLeeds <span class="project-label">Mini Project</span></div>
+  <span class="demo-label">Demo exam schedule</span>
+</header>
+<main>
+  <div class="intro">
+    <p class="eyebrow">EXAM TIME &amp; LOCATION</p>
+    <h1>Know your room. Know your seat.</h1>
+    <p class="subtitle">Every January exam in one place — date, time slot, venue and the seat waiting for you.</p>
+  </div>
+  <section class="controls" aria-label="Search exams">
+    <form method="get" action="/exam">
+      <label for="q">Search exams</label>
+      <div class="search-inputs">
+        <input id="q" name="q" type="search" value="{{ query }}" placeholder="Module code, module name or building" autocomplete="off">
+        <button type="submit">Search</button>
+        <a class="button secondary" href="/exam">Clear</a>
+      </div>
+    </form>
+    <p class="search-hint">Try “COMP2850”, “Software” or “Roger Stevens”.</p>
+  </section>
+  <section id="exams" aria-labelledby="exams-heading" tabindex="-1">
+    <div class="exams-heading">
+      <div>
+        <p class="eyebrow">{% if hasQuery %}FILTERED SCHEDULE{% else %}JANUARY ASSESSMENT PERIOD{% endif %}</p>
+        <h2 id="exams-heading">{% if hasQuery %}Results for “{{ query }}”{% else %}All scheduled exams{% endif %}</h2>
+      </div>
+      {% if not error %}<span class="count">{% if hasQuery %}{{ count }} of {{ total }} exams{% else %}{{ count }} {% if count == 1 %}exam{% else %}exams{% endif %}{% endif %}</span>{% endif %}
+    </div>
+    {% if error %}
+    <div class="state error" role="alert"><span class="state-icon" aria-hidden="true">!</span><h3>Exam schedule unavailable</h3><p>{{ error }}</p><p>Check the demo data file, then <a href="/exam">reload the schedule</a>.</p></div>
+    {% elseif count == 0 and hasQuery %}
+    <div class="state"><span class="state-icon" aria-hidden="true">—</span><h3>No exams match “{{ query }}”</h3><p>Search by module code, module name or exam building.</p><p><a href="/exam">Clear the search</a> to see all {{ total }} exams.</p></div>
+    {% elseif count == 0 %}
+    <div class="state"><span class="state-icon" aria-hidden="true">—</span><h3>No exams scheduled</h3><p>There are no exams in the demo data yet.</p><p>Add rows to <strong>data/exams.csv</strong> and reload this page.</p></div>
+    {% else %}
+    <ol class="exams">{% for exam in exams %}<li class="exam-card">
+      <time class="exam-date" datetime="{{ exam.isoDate }}"><span class="weekday">{{ exam.weekday }}</span><strong>{{ exam.dayNumber }}</strong><span class="month-year">{{ exam.monthYear }}</span></time>
+      <div class="exam-info">
+        <div class="exam-meta"><span class="module-code">{{ exam.code }}</span><span class="exam-type">{{ exam.type }}</span></div>
+        <h3>{{ exam.name }}</h3>
+        <p class="exam-time"><time datetime="{{ exam.start }}">{{ exam.start }}</time><span class="dash" aria-hidden="true">–</span><time datetime="{{ exam.end }}">{{ exam.end }}</time></p>
+        <div class="exam-facts">
+          <p class="fact"><span class="fact-label">Venue</span><span class="fact-value">{{ exam.building }}<span class="fact-room"> · {{ exam.room }}</span></span></p>
+          <p class="fact seat"><span class="fact-label">Seat</span><span class="fact-value seat-number">{{ exam.seat }}</span></p>
+        </div>
+      </div>
+    </li>{% endfor %}</ol>
+    {% endif %}
+  </section>
+  <aside class="data-note"><strong>Plan with sample data.</strong> These are fictional exams for a coursework demo, not an official university examination timetable. {% if range %}Sample dates: {{ range }}.{% endif %} Always confirm your seat with the official exam timetable. Times are local to Leeds.</aside>
+</main>
+<footer>COMP2850 · Exam Time &amp; Location · Zhengyunrui Zhang</footer>
+</body>
+</html>
