@@ -1,0 +1,26 @@
+{% extends "layout.peb" %}
+{% block title %}Campus overview{% endblock %}
+{% block body %}
+<header class="overview-title">
+  <h1>Campus overview</h1>
+  <p class="dateline"><i class="ico i-calendar3" aria-hidden="true"></i>{{ today }}</p>
+</header>
+<div class="home-panels">
+ <section class="panel session"><div class="panel-heading"><h2>Next class</h2><a href="/timetable">Timetable <span aria-hidden="true">→</span></a></div>
+ {% if sessionError %}<h3>Timetable unavailable</h3><p>The timetable file could not be read. Try again after it is restored.</p>
+ {% elseif next is not null %}<div class="session-body"><div class="time-tile"><strong>{{ next.startTime }}</strong><span>{{ next.endTime }} UK</span></div><div><p class="metadata">{{ sessionDate }} · {{ next.moduleCode }}</p><h3>{{ next.moduleName }}</h3><p>{{ next.type }} · {{ next.room }}{% if next.building %} · {{ next.building }}{% endif %}</p></div></div><div class="panel-links"><a href="/timetable?date={{ next.date }}">View class day →</a><a href="https://www.leeds.ac.uk/campusmap">Campus map ↗</a></div>
+ {% else %}<h3>No upcoming classes</h3><p>No future sessions appear in the loaded sample timetable.</p>{% if sampleDate %}<a href="/timetable?date={{ sampleDate }}">Open last sample day →</a>{% endif %}
+ {% endif %}<p class="source-line">Source: group timetable CSV{% if sourceDate %} · File updated {{ sourceDate }}{% endif %}</p></section>
+ <section class="panel due"><div class="panel-heading"><h2>Next deadline</h2><a href="/planner">Planner <span aria-hidden="true">→</span></a></div>
+ <div id="next-deadline"><p>View coursework dates, time zones and submission links in your planner.</p></div>
+ <p class="source-line">Coursework snapshot and entries saved in this browser.</p></section>
+</div>
+<section class="services"><h2>Student services</h2><div class="service-directory">
+ <figure class="campus-photo"><img src="/hub/great-hall.png" alt="View across the lawn towards the Great Hall at Leeds"><figcaption>Great Hall <span>University of Leeds</span></figcaption></figure>
+ <div class="service-list">
+ {% for item in [{"icon":"calendar3","name":"Daily timetable","url":"/timetable","text":"Browse classes by day and week."},{"icon":"journal-text","name":"Exam schedule","url":"/exam","text":"Find your exam venue, time and seat."},{"icon":"bell","name":"Notifications","url":"/notifications","text":"Read class changes and campus events."},{"icon":"bag","name":"Lost & found","url":"/lost-found","text":"Find an item or report a discovery."}] %}
+ <a class="service" href="{{ item.url }}"><i aria-hidden="true" class="ico i-{{ item.icon }}"></i><div><h3>{{ item.name }}</h3><p>{{ item.text }}</p></div><span class="go" aria-hidden="true">›</span></a>{% endfor %}
+ </div>
+</div></section>
+<details class="terms"><summary>Campus terms · 中文释义</summary><p><b>Module</b> 课程单元　 <b>Venue</b> 场地或教学楼　 <b>Seminar</b> 小班研讨课　 <b>Deadline</b> 截止时间　 <b>Collection point</b> 失物领取点</p></details>
+{% endblock %}

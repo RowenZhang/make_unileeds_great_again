@@ -1,0 +1,22 @@
+{% extends "layout.peb" %}
+{% block title %}Notification history{% endblock %}
+{% block body %}
+<a href="/notifications">Back to notifications</a>
+    <h1>Notification history</h1>
+    <p>Notices you move out of your main list are kept here on this browser.</p>
+    {% if unavailable %}
+    <p role="alert">Could not load notifications. Try again later.</p>
+    {% elseif empty %}
+    <p>No notices in history yet.</p>
+    {% else %}
+    <ul class="notices">
+        {% for notice in notices %}
+        <li>
+            <p>{{ notice.categoryLabel }}</p>
+            <h2><a href="/notifications/notices/{{ notice.id }}">{{ notice.title }}</a></h2>
+            <p>{{ notice.message }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+{% endblock %}

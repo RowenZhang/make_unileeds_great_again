@@ -1,0 +1,14 @@
+{% extends "layout.peb" %}
+{% block title %}Coursework deadlines{% endblock %}
+{% block body %}
+<div class="page-intro"><h1>Coursework deadlines</h1><p>Check the UK deadline and your local time before opening the submission page.</p></div>
+<div class="planner-grid">
+ <section aria-label="Coursework in deadline order"><div id="deadline-list"><p>Loading coursework…</p></div><noscript>Enable JavaScript to open the local planner.</noscript></section>
+ <form id="deadline-form" class="planner-form"><h2>Add a deadline</h2>
+ <label>Module<input name="module" maxlength="40" required placeholder="e.g. COMP2850"></label>
+ <label>Assignment<input name="title" maxlength="120" required></label>
+ <label>Due date and time<input name="due" type="datetime-local" min="2000-01-01T00:00" max="2100-12-31T23:59" required></label>
+ <label>Time zone<select name="offset" required><option value="">Choose a time zone</option><option value="+00:00">GMT / UTC+00:00</option><option value="+01:00">BST / UTC+01:00</option><option value="+08:00">China Standard Time / UTC+08:00</option></select></label>
+ <label>Submission link<input type="url" name="url" placeholder="https://" required></label>
+ <button type="submit">Save deadline</button><p id="planner-feedback" role="status"></p></form>
+</div>{% endblock %}

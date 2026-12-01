@@ -1,0 +1,14 @@
+{% extends "layout.peb" %}
+{% block title %}{{ notice.title }}{% endblock %}
+{% block body %}
+<a href="/notifications?category=events">Back to events</a>
+    <h1>{{ notice.title }}</h1>
+    <p>{{ notice.message }}</p>
+    <p>Booking deadline: <time datetime="{{ booking.deadline }}">{{ booking.deadlineLabel }}</time></p>
+    {% if bookingOpen %}
+    <p><strong class="booking-open">Open for booking</strong></p>
+    {% else %}
+    <p><strong class="booking-closed">Booking closed</strong></p>
+    {% endif %}
+    <p>This is a demo booking page. No reservation is made.</p>
+{% endblock %}

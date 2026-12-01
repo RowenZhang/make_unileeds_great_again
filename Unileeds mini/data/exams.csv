@@ -1,0 +1,7 @@
+moduleCode,moduleName,examDate,startTime,endTime,building,room,seatNumber,examType
+COMP2850,Software Engineering,2027-01-11,09:30,11:30,Roger Stevens Building,Lecture Theatre 6,A-14,Closed Book Exam
+COMP2211,Operating Systems,2027-01-12,14:00,16:00,Sports Hall,Hall B,B-27,Closed Book Exam
+COMP2421,Computer Organisation,2027-01-14,09:30,11:30,Great Hall,Main Hall,C-08,Closed Book Exam
+COMP2931,Software Development,2027-01-15,14:00,16:00,Esther Simpson Building,Lecture Theatre 1.01,D-19,Online Exam
+COMP2711,Algorithms,2027-01-18,09:30,11:30,Maurice Keyworth Building,Lecture Theatre 1.2,E-33,Closed Book Exam
+COMP2811,User Interfaces,2027-01-19,14:00,16:00,Roger Stevens Building,Lecture Theatre 3,F-05,Open Book Exam

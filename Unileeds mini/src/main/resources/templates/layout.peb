@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Campus overview{% endblock %} · Unileeds mini</title>
+  <link rel="stylesheet" href="/hub/campus.css?v=2">
+  <script src="/hub/navigation.js" defer></script>
+  {% if section == "lost-found" %}<link rel="stylesheet" href="/hub/found.css?v=2"><script src="/lost-found/assets/main.js" defer></script>{% endif %}
+  {% if section == "planner" or section == "home" %}<script src="/hub/planner.js" defer></script>{% endif %}
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<aside class="rail">
+  <div class="rail-head">
+    <a class="wordmark" href="/" aria-label="Unileeds mini home">Unileeds mini<span>University of Leeds</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="rail-links" hidden><span aria-hidden="true">☰</span> Menu</button>
+  </div>
+  <div class="rail-links" id="rail-links">
+    <nav aria-label="Campus navigation" class="nav-links">
+      {% for link in [{"id":"home","url":"/","name":"Overview","icon":"home"},{"id":"timetable","url":"/timetable","name":"Timetable","icon":"calendar3"},{"id":"exam","url":"/exam","name":"Exams","icon":"journal-text"},{"id":"notifications","url":"/notifications","name":"Notifications","icon":"bell"},{"id":"lost-found","url":"/lost-found","name":"Lost & found","icon":"bag"},{"id":"planner","url":"/planner","name":"Deadlines","icon":"clock"}] %}
+      <a href="{{ link.url }}" {% if section == link.id %}aria-current="page"{% endif %}><i aria-hidden="true" class="ico i-{{ link.icon }}"></i>{{ link.name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="utilities"><a href="https://www.leeds.ac.uk/campusmap">Campus map <span aria-hidden="true">↗</span></a><a href="https://minerva.leeds.ac.uk/ultra/organization">Minerva <span aria-hidden="true">↗</span></a></div>
+  </div>
+</aside>
+<div class="workspace">
+  <main id="main" class="feature-{{ section }}" tabindex="-1">
+    {% if section != "home" %}<div class="crumb"><a href="/">Campus overview</a><span aria-hidden="true">/</span>{% if section == "lost-found" %}Lost &amp; found{% elseif section == "exam" %}Exam schedule{% elseif section == "planner" %}Coursework deadlines{% elseif section == "timetable" %}Timetable{% elseif section == "notifications" %}Notifications{% else %}Help{% endif %}</div>{% endif %}
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="site-foot"><span>Unileeds mini · Student project</span><a href="https://www.leeds.ac.uk/">University of Leeds ↗</a></footer>
+</div>
+</body>
+</html>

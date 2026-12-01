@@ -1,0 +1,35 @@
+{% extends "layout.peb" %}
+{% block title %}Notifications{% endblock %}
+{% block body %}
+<div class="page-intro"><h1>Notifications</h1><p>Class changes, campus events and university announcements.</p></div>
+    <nav aria-label="Notification pages"><a href="/notifications/history">Notification history</a></nav>
+    
+    <form class="filters" method="get" action="/notifications" aria-label="Filter notifications">
+            {% for option in categories %}
+            <button type="submit" name="category" value="{{ option.value }}" aria-pressed="{% if option.value == selected %}true{% else %}false{% endif %}">{{ option.label }}</button>
+            {% endfor %}
+    </form>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% else %}
+        <p class="results-summary">{{ selectedLabel }} · {{ count }} {% if count == 1 %}notice{% else %}notices{% endif %}</p>
+        {% if count == 0 %}
+        <p>No notifications in this category.</p>
+        {% else %}
+        <ul class="notices">
+            {% for item in notices %}
+            <li>
+                <p>{{ item.notice.categoryLabel }}</p>
+                <h2><a href="/notifications/notices/{{ item.notice.id }}">{{ item.notice.title }}</a></h2>
+                {% if not item.notice.sourceUrl %}
+                <p class="sample-label">Example notice</p>
+                {% endif %}
+                <p>{{ item.notice.message }}</p>
+                {% include "notifications/event-links.peb" %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endif %}
+{% endblock %}
